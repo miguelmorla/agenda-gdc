@@ -1,0 +1,26 @@
+rules_version = '2';
+// Solo los correos registrados en la colección «miembros» (usted y el gerente) pueden leer y escribir.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function miembro() {
+      return request.auth != null && request.auth.token.email != null
+        && exists(/databases/$(database)/documents/miembros/$(request.auth.token.email.lower()));
+    }
+    function marcado() {   // cada cambio queda firmado con el correo de quien lo hizo
+      return request.resource.data.actualizadoPor == request.auth.token.email.lower();
+    }
+    match /miembros/{correo} {
+      allow read: if miembro();
+      allow write: if false;            // se administran desde la consola de Firebase
+    }
+    match /{col}/{id} {
+      allow read: if miembro() && col in ['citas', 'tareas', 'notas'];
+      allow create, update: if miembro() && col in ['citas', 'tareas', 'notas'] && marcado();
+      allow delete: if miembro() && col in ['citas', 'tareas', 'notas'];
+    }
+    match /tokens/{token} {
+      allow create, update: if miembro() && request.resource.data.correo == request.auth.token.email.lower();
+      allow read, delete: if false;     // solo los usa el envío de avisos (servidor)
+    }
+  }
+}
