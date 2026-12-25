@@ -14,9 +14,9 @@ service cloud.firestore {
       allow write: if false;            // se administran desde la consola de Firebase
     }
     match /{col}/{id} {
-      allow read: if miembro() && col in ['citas', 'tareas', 'notas'];
-      allow create, update: if miembro() && col in ['citas', 'tareas', 'notas'] && marcado();
-      allow delete: if miembro() && col in ['citas', 'tareas', 'notas'];
+      allow read: if miembro() && col in ['citas', 'tareas', 'notas', 'ventas', 'ajustes'];
+      allow create, update: if miembro() && col in ['citas', 'tareas', 'notas', 'ventas', 'ajustes'] && marcado();
+      allow delete: if miembro() && col in ['citas', 'tareas', 'notas', 'ventas'];
     }
     match /tokens/{token} {
       allow create, update: if miembro() && request.resource.data.correo == request.auth.token.email.lower();

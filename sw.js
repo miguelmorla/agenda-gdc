@@ -1,5 +1,5 @@
 // Service worker: la app abre sin internet y recibe los avisos con la app cerrada.
-const VERSION = "agenda-v1";
+const VERSION = "agenda-v2";
 const ARCHIVOS = ["./", "index.html", "app.css", "app.js", "datos.js", "config.js", "manifest.webmanifest",
   "iconos/icono-192.png", "iconos/icono-512.png", "iconos/icono-96.png"];
 

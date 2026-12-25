@@ -11,7 +11,7 @@
 import { CONFIG } from "./config.js";
 
 const FB_VER = "10.12.2";
-const COLECCIONES = ["citas", "tareas", "notas"];
+const COLECCIONES = ["citas", "tareas", "notas", "ventas", "ajustes"];
 export const modoDemo = !CONFIG.firebase || !CONFIG.firebase.projectId;
 
 function marca(obj) {
